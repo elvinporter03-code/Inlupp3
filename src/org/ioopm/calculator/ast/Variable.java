@@ -3,16 +3,21 @@ package org.ioopm.calculator.ast;
 public class Variable extends Atom{
     private String name = null;
 
-    public Variable(String a){
-        this.name = a;
+    public Variable(String name){
+        this.name = name;
     }
+
+    @Override
     public String toString() {
         return this.name;
     }
+
+    @Override
     public int getPriority(){
         return 100;
     }
 
+    @Override
     public boolean equals(Object other) {
         if (other instanceof Variable) {
             return this.equals((Variable) other);
@@ -22,19 +27,19 @@ public class Variable extends Atom{
     }
 
     public boolean equals(Variable other) {
-    /// access a private field of other!
-     return this.name.equals(other.name);
+        return this.name.equals(other.name);
     }
 
-
+    @Override
     public SymbolicExpression eval(Environment vars){
-        SymbolicExpression result = vars.get(new Variable(this.name));
+        SymbolicExpression result = vars.get(this);
         if(result != null){
             return result;
         }
         return new Variable(this.name);
     }
 
+    @Override
     public int hashCode(){
         return this.name.hashCode();
     }
